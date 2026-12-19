@@ -1,7 +1,7 @@
 ** Drc report for uvt-lever/uvt-lever.kicad_pcb **
-** Created on 2026-11-26 23:38:22 **
+** Created on 2026-12-18 20:57:11 **
 
-** Found 34 DRC violations **
+** Found 36 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(148.0000 mm, 94.5750 mm): Reference 'D501'
@@ -68,7 +68,13 @@
     @(139.0000 mm, 91.5000 mm): Footprint H2
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
-    @(139.0000 mm, 108.5000 mm): Footprint H1
+    @(120.0000 mm, 110.5000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(120.0000 mm, 110.5000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(120.0000 mm, 110.5000 mm): Footprint H4
 [lib_footprint_issues]: The current configuration does not include the library ''.
     Local override; Severity: warning
     @(145.8350 mm, 101.2500 mm): Footprint D502

@@ -62,3 +62,22 @@ NOT DONE YET
     review of TIA_IN, PED, MON_K and the USB pair, SH301 shield land.
   - The lever board GND tie-up of D506 and the MON_A reroute were edited
     by hand in the .kicad_pcb (not in the generator script).
+
+UPDATE 2026-12-18 - rev 2.3 mechanical delta applied (ID numbers from mech/rev2_3/README.md)
+  uvt-lever  Added H3 (20.0, +10.5) and H4 (20.0, -10.5): NPTH 2.4, keep-out
+             dia 5.4 on all copper layers, no parts.  Nothing of the current
+             layout was inside them.  DRC: 2 errors, unchanged (SW501 pad to
+             edge, D501 / D502 courtyards).  0 unconnected.
+  uvt-main   4383 holes H4 / H5: NPTH 2.5, no pad copper, no net - meets the
+             "unplated" rule.  Their dia 4.6 keep-outs already covered all 4
+             copper layers; all hole keep-outs now also forbid parts.
+             That flags 3 ID-fixed parts whose courtyards reach into a
+             keep-out:
+               J101 into H1 (-15.5, -11): courtyard 0.95 mm, and its shield
+                 tab pad edge is 2.0 mm from the hole centre (keep-out radius
+                 2.7) - copper inside the washer area.  -> enclosure thread.
+               J902 into H6 (39, 8.5): courtyard 0.60 mm, pads clear.
+               J102 into H4: courtyard 0.18 mm, pads clear.
+             DRC otherwise as before (A.14 autorouted state).
+  Note: the whole A.14 placement and routing will be redone by hand
+  (docs/routing-style-guide.md); these checks are on the A.14 boards.

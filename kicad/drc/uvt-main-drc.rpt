@@ -1,7 +1,7 @@
-** Drc report for /home/claude/uvt/pcb2/uvt-main/uvt-main.kicad_pcb **
-** Created on 2026-11-27 01:54:17 **
+** Drc report for uvt-main/uvt-main.kicad_pcb **
+** Created on 2026-12-18 20:57:11 **
 
-** Found 589 DRC violations **
+** Found 591 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; Severity: warning
     @(112.6000 mm, 107.0127 mm): Reference 'Q401'
@@ -2008,9 +2008,15 @@
     Rule: netclass 'Default'; Severity: error
     @(82.3500 mm, 99.0000 mm): Pad 52 [Net-(U201-P0.08)] of U201 on F.Cu
     @(82.8500 mm, 98.1000 mm): Pad 1 [GND] of SW602 on F.Cu
-[items_not_allowed]: Items not allowed (keepout area 'J902 plug path')
-    Rule: keepout area 'J902 plug path'; Severity: error
+[items_not_allowed]: Items not allowed (keepout area 'hole keep-out')
+    Rule: keepout area 'hole keep-out'; Severity: error
+    @(91.5700 mm, 110.8500 mm): Footprint J101
+[items_not_allowed]: Items not allowed (keepout area 'hole keep-out')
+    Rule: keepout area 'hole keep-out'; Severity: error
     @(133.0000 mm, 90.3750 mm): Footprint J902
+[items_not_allowed]: Items not allowed (keepout area 'hole keep-out')
+    Rule: keepout area 'hole keep-out'; Severity: error
+    @(92.1000 mm, 88.9500 mm): Footprint J102
 
 ** Found 64 unconnected pads **
 [unconnected_items]: Missing connection between items
@@ -2048,7 +2054,7 @@
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(104.0000 mm, 106.0227 mm): Pad 1 [/Power/USB_SHIELD] of R108 on F.Cu
-    @(87.2500 mm, 106.5430 mm): Track [/Power/USB_SHIELD] on In2.Cu, length 8.6400 mm
+    @(95.8900 mm, 106.5430 mm): Track [/Power/USB_SHIELD] on In2.Cu, length 1.2020 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(118.3670 mm, 104.6940 mm): Track [/UI/TFT_SCK] on F.Cu, length 0.3288 mm
@@ -2060,11 +2066,11 @@
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(122.8625 mm, 100.0127 mm): Pad 2 [GND] of U701 on F.Cu
-    @(123.0100 mm, 100.5130 mm): Track [GND] on B.Cu, length 0.7000 mm
+    @(121.9620 mm, 100.5130 mm): Track [GND] on B.Cu, length 1.0480 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(106.6480 mm, 100.6010 mm): Track [GND] on F.Cu, length 0.4023 mm
-    @(107.5660 mm, 100.1160 mm): Track [GND] on B.Cu, length 1.3209 mm
+    @(106.9320 mm, 100.3160 mm): Track [GND] on F.Cu, length 1.2255 mm
+    @(105.3860 mm, 100.1160 mm): Track [GND] on B.Cu, length 2.1800 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(103.5000 mm, 100.5330 mm): Track [GND] on B.Cu, length 1.4700 mm
@@ -2075,11 +2081,11 @@
     @(100.8997 mm, 108.0130 mm): Track [GND] on F.Cu, length 0.0003 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(116.8625 mm, 101.1627 mm): Track [GND] on B.Cu, length 0.0005 mm
+    @(116.8620 mm, 100.5130 mm): Track [GND] on B.Cu, length 0.6497 mm
     @(114.3435 mm, 102.6195 mm): Track [GND] on F.Cu, length 2.3144 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(151.2500 mm, 98.4160 mm): Pad 2 [GND] of U304 on B.Cu
+    @(151.7500 mm, 98.4160 mm): Track [GND] on B.Cu, length 0.5000 mm
     @(151.5000 mm, 97.1502 mm): Pad 2 [GND] of U902 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
@@ -2100,7 +2106,7 @@
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(87.7344 mm, 106.5340 mm): Track [GND] on F.Cu, length 2.3061 mm
-    @(84.9532 mm, 104.9860 mm): Track [GND] on B.Cu, length 4.0052 mm
+    @(84.4800 mm, 104.5130 mm): Track [GND] on B.Cu, length 0.6691 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(116.0200 mm, 95.7429 mm): Track [GND] on F.Cu, length 1.2160 mm
@@ -2112,7 +2118,7 @@
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(105.5000 mm, 105.0027 mm): Pad 2 [GND] of R112 on F.Cu
-    @(105.7700 mm, 103.0030 mm): Track [GND] on B.Cu, length 0.0834 mm
+    @(105.0003 mm, 103.0030 mm): Track [GND] on B.Cu, length 0.7697 mm
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
     @(95.9500 mm, 104.5127 mm): Pad 2 [GND] of C105 on B.Cu
@@ -2215,7 +2221,7 @@
     @(67.9750 mm, 85.4624 mm): Zone [GND] on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error
-    @(72.2750 mm, 99.0000 mm): Track [GND] on F.Cu, length 0.7269 mm
+    @(72.2750 mm, 99.0000 mm): Pad 12 [GND] of U201 on F.Cu
     @(71.2000 mm, 95.6500 mm): Pad 68 [GND] of U201 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; Severity: error

@@ -1,23 +1,4 @@
 {
-  "meta": {
-    "filename": "uvt-lever.kicad_pro",
-    "version": 1
-  },
-  "sheets": [
-    [
-      "eb7c6b4c-3c34-418c-b26a-f1fcf9b69ddb",
-      "Root"
-    ]
-  ],
-  "schematic": {
-    "legacy_lib_dir": "",
-    "legacy_lib_list": []
-  },
-  "boards": [],
-  "libraries": {
-    "pinned_footprint_libs": [],
-    "pinned_symbol_libs": []
-  },
   "board": {
     "3dviewports": [],
     "design_settings": {
@@ -189,6 +170,18 @@
     "layer_presets": [],
     "viewports": []
   },
+  "boards": [],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "uvt-lever.kicad_pro",
+    "version": 1
+  },
   "net_settings": {
     "classes": [
       {
@@ -208,6 +201,34 @@
         "via_drill": 0.2,
         "wire_width": 6
       }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": []
+  },
+  "pcbnew": {
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "netlist": "",
+      "specctra_dsn": "",
+      "step": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "eb7c6b4c-3c34-418c-b26a-f1fcf9b69ddb",
+      "Root"
     ]
-  }
+  ],
+  "text_variables": {}
 }

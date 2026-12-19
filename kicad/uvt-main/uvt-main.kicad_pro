@@ -1,51 +1,4 @@
 {
-  "meta": {
-    "filename": "uvt-main.kicad_pro",
-    "version": 1
-  },
-  "sheets": [
-    [
-      "0ee64339-af4d-4670-9be5-06dbc1e77208",
-      "Root"
-    ],
-    [
-      "7e40c7af-c165-40b4-a1d9-27071615a226",
-      "Power"
-    ],
-    [
-      "852f4b8f-8b4a-4f3d-98e3-d5c623a716da",
-      "UI"
-    ],
-    [
-      "7905f90d-3df1-4f8c-8b76-291f6db201ef",
-      "MCU"
-    ],
-    [
-      "e8488661-634b-4de3-ae45-a2e14ebf18e8",
-      "Photodiodes"
-    ],
-    [
-      "e95a7d31-9c06-43b4-8e52-43a76dab6cbf",
-      "LED_Sinks"
-    ],
-    [
-      "6d2d4639-b9de-40f4-99e0-e300725fd559",
-      "LED_Power"
-    ],
-    [
-      "5312f8c1-552d-48f7-83fc-bd2f40fb20d6",
-      "Peripherals"
-    ]
-  ],
-  "schematic": {
-    "legacy_lib_dir": "",
-    "legacy_lib_list": []
-  },
-  "boards": [],
-  "libraries": {
-    "pinned_footprint_libs": [],
-    "pinned_symbol_libs": []
-  },
   "board": {
     "3dviewports": [],
     "design_settings": {
@@ -217,6 +170,18 @@
     "layer_presets": [],
     "viewports": []
   },
+  "boards": [],
+  "cvpcb": {
+    "equivalence_files": []
+  },
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "uvt-main.kicad_pro",
+    "version": 1
+  },
   "net_settings": {
     "classes": [
       {
@@ -236,6 +201,62 @@
         "via_drill": 0.2,
         "wire_width": 6
       }
+    ],
+    "meta": {
+      "version": 3
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": []
+  },
+  "pcbnew": {
+    "last_paths": {
+      "gencad": "",
+      "idf": "",
+      "netlist": "",
+      "specctra_dsn": "",
+      "step": "",
+      "vrml": ""
+    },
+    "page_layout_descr_file": ""
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "0ee64339-af4d-4670-9be5-06dbc1e77208",
+      "Root"
+    ],
+    [
+      "7e40c7af-c165-40b4-a1d9-27071615a226",
+      "Power"
+    ],
+    [
+      "852f4b8f-8b4a-4f3d-98e3-d5c623a716da",
+      "UI"
+    ],
+    [
+      "7905f90d-3df1-4f8c-8b76-291f6db201ef",
+      "MCU"
+    ],
+    [
+      "e8488661-634b-4de3-ae45-a2e14ebf18e8",
+      "Photodiodes"
+    ],
+    [
+      "e95a7d31-9c06-43b4-8e52-43a76dab6cbf",
+      "LED_Sinks"
+    ],
+    [
+      "6d2d4639-b9de-40f4-99e0-e300725fd559",
+      "LED_Power"
+    ],
+    [
+      "5312f8c1-552d-48f7-83fc-bd2f40fb20d6",
+      "Peripherals"
     ]
-  }
+  ],
+  "text_variables": {}
 }
