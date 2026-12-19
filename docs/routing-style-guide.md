@@ -4,11 +4,19 @@ Rev 2 (2026-12-18): Eyal's answers folded in. Measured basis: his own ODB++ boar
 PCA-0107-002 (2L), Kestrel2 RevX01 (2L). Vulture2 is NOT his routing and is ignored.
 (The example boards are client work and are not stored in this repo.)
 
-## Order of work
-1. Placement first, reviewed by Eyal, before any routing.
-2. Critical nets by hand (analog front end, boost loop, LED current path, USB, NINA escape).
-3. Rest of the routing.
-4. Finishing touches, later: GND stitching, teardrops, silkscreen.
+## Order of work (Eyal, 2026-12-18)
+Main steps, each reviewed by Eyal before the next:
+1. Placement.
+2. Fanout (incl. a via next to every GND pad).
+3. Specific signals: diff pairs, switching regulators, and anything with layout
+   recommendations in its datasheet (TIA inputs, sense resistors, crystal, NINA, USB).
+4. Planes (L2 GND, L3 power).
+5. All remaining signals.
+The board must be 100% DRC clean before the finishing steps:
+1. GND pours on the outer layers (top and bottom, always, but only at this stage).
+2. Via stitching: perimeter and area.
+3. All silkscreen: ref des, nice things, board label / logo.
+4. Teardrops (optional).
 - Never use an autorouter.
 - Placement conflicts (ID fixed parts vs footprints) are resolved by Claude; report what moved.
 
@@ -17,7 +25,7 @@ PCA-0107-002 (2L), Kestrel2 RevX01 (2L). Vulture2 is NOT his routing and is igno
 - Trace / space: 4 / 4 mil (signals at 4 mil).
 - Vias: 12 mil drill, 24 mil pad, through-hole only. NOT tented.
 - Copper to board edge: 20 mil.
-- No teardrops (finishing step, not now).
+- Teardrops: optional finishing step only.
 
 ## Layers
 - L1 (top) and L4 (bottom): all routing.
@@ -42,8 +50,7 @@ PCA-0107-002 (2L), Kestrel2 RevX01 (2L). Vulture2 is NOT his routing and is igno
 - A via next to every GND pad (his boards: via centre about 35-45 mil from the pad centre on
   decoupling caps). No via-in-pad.
 - Boost loop and LED current return kept tight and away from the analog front end.
-- Stitching: later (finishing touch).
-- Outer-layer GND pours: not decided yet (PCA-0105 has none). Ask before pouring.
+- Stitching and outer-layer GND pours: finishing steps only (see Order of work).
 
 ## Analog
 - Photodiode TIA inputs (S1227 on main, VEMD5080 on lever): short input trace, GND guard ring
@@ -63,4 +70,4 @@ PCA-0107-002 (2L), Kestrel2 RevX01 (2L). Vulture2 is NOT his routing and is igno
 - Both sides populated on 4L boards.
 
 ## Silkscreen
-- Ignored until the end. It does not drive copper.
+- Finishing step only. It does not drive copper.
