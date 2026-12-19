@@ -1,0 +1,5 @@
+*.step binary
+*.stl binary
+*.png binary
+*.dxf text eol=lf
+*.kicad_* text eol=lf
