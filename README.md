@@ -12,7 +12,7 @@ the footprint / 3D library, and the mechanical handoffs from the enclosure threa
 | kicad/step, kicad/drc | Board STEP exports and DRC reports of the current state |
 | mech/rev2_2 | ID package rev 2.2: DXF outlines, mech layers, fixed parts CSV, STEP |
 | mech/rev2_3 | ID delta rev 2.3 (lever belly holes, 4383 screw notes) |
-| docs | Routing style guide; docs/revA14 = A.14 release notes, layout status, BOMs, schematic PDF, renders |
+| docs | eyal-board-design-guide.md (reusable), uvt-board-spec.md; docs/revA14 = A.14 release notes, layout status, BOMs, schematic PDF, renders |
 | tools | Helper scripts (gen3d.py builds the custom footprints and 3D bodies) |
 
 ## Working rules
@@ -30,7 +30,7 @@ the footprint / 3D library, and the mechanical handoffs from the enclosure threa
 - Trace / space 4 / 4 mil.
 - Vias 12 mil drill, 24 mil pad, through-hole only, not tented. Copper to edge 20 mil.
 - No autorouter. 45-degree corners only.
-- Style: see docs/routing-style-guide.md.
+- Style: see docs/eyal-board-design-guide.md (general) and docs/uvt-board-spec.md (this board).
 
 ## Coordinates
 
