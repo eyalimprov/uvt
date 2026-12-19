@@ -27,8 +27,8 @@ the footprint / 3D library, and the mechanical handoffs from the enclosure threa
 ## Board spec (uvt-main, set by Eyal 2026-12-18)
 
 - 4 layers, 1 oz copper on all layers.
-- Minimum trace / space 4 mil.
-- Minimum via 12 mil drill, 24 mil pad, through-hole only.
+- Trace / space 4 / 4 mil.
+- Vias 12 mil drill, 24 mil pad, through-hole only, not tented. Copper to edge 20 mil.
 - No autorouter. 45-degree corners only.
 - Style: see docs/routing-style-guide.md.
 
