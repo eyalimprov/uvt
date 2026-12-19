@@ -21,5 +21,19 @@ Rev 2.4 (PLA enclosure) made no board change.
 Board thickness 0.8 mm, height zones, all fixed part positions, antenna keep-out, cable slot,
 USB-C tab.
 
-TODO: add the rev 2.3 DXFs (uvt-lever_edge_cuts_R12.dxf, uvt-lever_mech_R12.dxf, re-exported
-uvt-main files, fixed_parts_and_holes.csv) and cad/*.step here.
+## Files in this folder
+
+- kicad/uvt-lever_edge_cuts_R12.dxf - uvt-lever outline plus all holes, incl. the 2 new belly holes at (20.0, +-10.5)
+- kicad/uvt-lever_mech_R12.dxf - same layers as rev 2.2, plus the 2 belly holes (HOLES_NPTH) and their dia 5.4 rings (HOLE_KEEPOUT_BOTH)
+- kicad/uvt-main_edge_cuts_R12.dxf, kicad/uvt-main_mech_R12.dxf - identical to rev 2.2 (outline and holes unchanged)
+- kicad/*.png - previews of the 4 DXFs
+- kicad/fixed_parts_and_holes.csv - rev 2.2 table plus 2 uvt-lever HOLE rows for the belly holes
+
+How these were made: the enclosure thread's original rev 2.3 export was lost with its workspace. The files above
+are the rev 2.2 files from mech/rev2_2/kicad with the 2 belly holes added at exactly the positions in this README.
+Since the only board change in rev 2.3 is those 2 holes, they match what the rev 2.3 model produced.
+Frame unchanged: hinge-axis coordinates, KiCad X = 100 + x, KiCad Y = 100 - y.
+
+Not included: the rev 2.3 STEP files (board blanks, enclosure halves, lids, closed assembly) were lost with that
+workspace and are not regenerated here. The board blanks are the rev 2.2 ones plus the 2 lever holes; the current
+enclosure STEPs are in mech/rev2_4/cad/. Boards are identical in rev 2.3 and rev 2.4.
