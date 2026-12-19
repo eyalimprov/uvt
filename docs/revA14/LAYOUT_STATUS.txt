@@ -1,0 +1,64 @@
+UV tester rev A.14 - layout status (2026-11-27, first pass on the rev 2.2 ID outlines)
+
+WHAT THE BOARDS ARE
+  uvt-main   4 layers: F.Cu / In1.Cu GND plane / In2.Cu signal + GND pour / B.Cu.
+             Rules: 0.10 mm track / 0.10 mm clearance (signals), 0.30 mm for
+             the LED current path (VBAT, VBUS, +5V_LED, SW_BOOST, CATH_x, sink
+             FET source / gate nets, ISENSE, boost diode).  Via 0.45 / 0.20.
+             Edge clearance 0.3 mm.  0.10 / 0.10 is standard 4-layer fab
+             capability (no price adder at the usual US / CN quick-turn houses).
+  uvt-lever  2 layers, 0.15 / 0.15, B.Cu GND pour.
+  Placement: ID fixed parts at the handoff positions, everything else by an
+  automatic placer per schematic page.  Routing: Freerouting, then GND vias.
+  This is a fit / feasibility pass, not a reviewed layout.
+
+STATUS
+  uvt-lever  fully routed.  DRC: 2 errors, both from ID positions (below).
+  uvt-main   routed except 16 signal connections and 48 GND pads without a
+             via to the plane.  The 16 open signals:
+               I2C_SCL, EN_WHT, DISP_CS, DISP_DC, UV_SYN, TFT_SCK, NFC1 (TP202),
+               USB_SHIELD (J101 S1 tabs), D602 / SW602, U404A+, U404B+,
+               C431 node, U406 Y (BST_EN gated path, R409 DNP side).
+             Most start on inner NINA pads (41, 44, 45, 47, 49, 28): the
+             module interior is the bottleneck.  These need interactive
+             routing (an hour or two in KiCad), not more autorouter time.
+  STEP files: uvt-main.step, uvt-lever.step (all parts have 3D bodies).
+
+ANTENNA ZONE - HOW I IMPLEMENTED THE ID's "x -32..-18 all layers"
+  - x -32..-28 (antenna end + clearance): no copper on any layer.
+  - x -28..-24, |y| > 5.4: no copper on any layer.
+  - x -24..-18, |y| > 5.4: tracks and vias allowed, no pour, no parts.
+  - Under the module (|y| < 5.4): tracks, vias and pour allowed (the module
+    pads cover the whole footprint; escape needs it).
+  With the whole zone kept copper-free the module could not be escaped (50+
+  nets unrouted).  Please confirm against the u-blox NINA-B40 integration
+  guide, or tell me what the ID meant by the zone.
+
+ID / MECHANICAL CONFLICTS (fixed positions from the rev 2.2 handoff)
+  1. SW602 (TL3342, 5.2 mm) at (-14, 0) overlaps the NINA module end
+     (module ends at x -17.0; SW602 pads reach x -18.3).  Copper clearance
+     to U201 pads 49 / 50 / 52 is 0 - 0.05 mm.  Needs SW602 at x >= -12.2.
+  2. BZ601 at (32.8, 3.9) vs D104 at (29.2, 1.2): pads 0.05 mm apart,
+     courtyards overlap.  BZ601 also overlaps the J902 courtyard.
+  3. Edge clearance < 0.3 mm on fixed parts near the outline: J101 shield
+     tabs (0.15 mm), J902 MP tab (0.13 mm), SW601 pad (0.14 mm, main bottom),
+     SW501 pad (0.14 mm, lever).  Fab can usually do 0.15 mm on pads; better
+     to move them 0.2 mm inward.
+  4. Lever D501 / D502 courtyards overlap (LED triangle spacing); copper gap
+     about 0.45 mm, so solderable.
+  5. J902 body slightly inside its own "plug path" no-go area.
+  6. J201 (TC2030-NL) guide-pin holes go through the board: bottom parts
+     are now kept 1.3 mm clear of them.
+
+OTHER DRC NOTES
+  - J101 NPTH to its own GND pads 0.194 mm (rule 0.2): stock GCT USB4105
+    footprint geometry, accept.
+  - Silkscreen overlaps and library-path warnings: not cleaned yet.
+  - 3 thermal reliefs with one spoke (U401 pad 4, U302 pad 2, C702): fix by
+    hand when finishing.
+
+NOT DONE YET
+  - Finish routing (list above), silkscreen cleanup, length / return-path
+    review of TIA_IN, PED, MON_K and the USB pair, SH301 shield land.
+  - The lever board GND tie-up of D506 and the MON_A reroute were edited
+    by hand in the .kicad_pcb (not in the generator script).

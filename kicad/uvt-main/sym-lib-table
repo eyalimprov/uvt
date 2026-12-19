@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "UVT")(type "KiCad")(uri "${KIPRJMOD}/uvt.kicad_sym")(options "")(descr "UV tester rev A.3"))
+)

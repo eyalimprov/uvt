@@ -9,9 +9,10 @@ the footprint / 3D library, and the mechanical handoffs from the enclosure threa
 |---|---|
 | kicad/uvt-main, kicad/uvt-lever | KiCad projects (schematics + PCB). Written by KiCad 7. |
 | kicad/lib | UVT.pretty footprints, UVT.3dshapes STEP bodies |
+| kicad/step, kicad/drc | Board STEP exports and DRC reports of the current state |
 | mech/rev2_2 | ID package rev 2.2: DXF outlines, mech layers, fixed parts CSV, STEP |
 | mech/rev2_3 | ID delta rev 2.3 (lever belly holes, 4383 screw notes) |
-| docs | Layout status, routing style guide, reviews |
+| docs | Routing style guide; docs/revA14 = A.14 release notes, layout status, BOMs, schematic PDF, renders |
 | tools | Helper scripts (gen3d.py builds the custom footprints and 3D bodies) |
 
 ## Working rules

@@ -1,0 +1,14 @@
+uvt-lever rev A.14 netlist extracted from the drawn geometry (2026-11-26)
+Names starting with /sheet/ are local to that sheet; ? = unnamed net.
+
++5V_LED                            C501.1 C502.1 D501.2 D502.2 D503.2 J501.1
+/uvt-lever/?D505.4                 D505.4
+/uvt-lever/CATH_365                D501.1 J501.2
+/uvt-lever/CATH_395                D502.1 J501.3
+/uvt-lever/CATH_WHT                D503.1 J501.4
+/uvt-lever/MEAS_SW2                D506.1 J501.6 SW501.1
+/uvt-lever/MON_A                   D505.3 R501.2
+/uvt-lever/MON_K                   D505.1 D505.2 J501.9
+/uvt-lever/PED                     J501.8 R501.1
+/uvt-lever/SPARE_LEV               J501.5 TP501.1
+GND                                C501.2 C502.2 D501.3 D502.3 D506.2 J501.10 J501.7 J501.MP SW501.2

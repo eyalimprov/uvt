@@ -1,0 +1,62 @@
+LEVER BOARD (uvt-lever) - netlist with pin names (rev A.14 WIP)
+Format: NET  REF.pin(pin name) ...   /sheet/name = net local to that sheet, ? = unnamed
+
++5V_LED: C501.1  C502.1  D501.2(A)  D502.2(A)  D503.2(A)  J501.1(1)
+/uvt-lever/?D505.4: D505.4(NC)
+/uvt-lever/CATH_365: D501.1(K)  J501.2(2)
+/uvt-lever/CATH_395: D502.1(K)  J501.3(3)
+/uvt-lever/CATH_WHT: D503.1(K)  J501.4(4)
+/uvt-lever/MEAS_SW2: D506.1  J501.6(6)  SW501.1
+/uvt-lever/MON_A: D505.3(A)  R501.2
+/uvt-lever/MON_K: D505.1(K)  D505.2(K)  J501.9(9)
+/uvt-lever/PED: J501.8(8)  R501.1
+/uvt-lever/SPARE_LEV: J501.5(5)  TP501.1(1)
+GND: C501.2  C502.2  D501.3(TP)  D502.3(TP)  D506.2  J501.10(10)  J501.7(7)  J501.MP(MP)  SW501.2
+
+LEVER BOARD (uvt-lever) - pin to net, per part
+
+C501  1u  []
+       1                -> +5V_LED
+       2                -> GND
+C502  10u  []
+       1                -> +5V_LED
+       2                -> GND
+D501  LTPL-C034UVH365  [LITE-ON LTPL-C034UVH365]
+       1 K              -> /uvt-lever/CATH_365
+       2 A              -> +5V_LED
+       3 TP             -> GND
+D502  VLMU35A10-395-130  [Vishay VLMU35A10-395-130]
+       1 K              -> /uvt-lever/CATH_395
+       2 A              -> +5V_LED
+       3 TP             -> GND
+D503  L130-5090HA30000B1  [Lumileds L130-5090HA30000B1]
+       1 K              -> /uvt-lever/CATH_WHT
+       2 A              -> +5V_LED
+D505  VEMD5080X01  [Vishay VEMD5080X01]
+       1 K              -> /uvt-lever/MON_K
+       2 K              -> /uvt-lever/MON_K
+       3 A              -> /uvt-lever/MON_A
+       4 NC             -> NC (no connect)
+D506  PESD5V0S1BB,115  [Nexperia PESD5V0S1BB,115]
+       1                -> /uvt-lever/MEAS_SW2
+       2                -> GND
+J501  SM10B-SURS-TF(LF)(SN)  [JST SM10B-SURS-TF(LF)(SN)]
+       1 1              -> +5V_LED
+       2 2              -> /uvt-lever/CATH_365
+       3 3              -> /uvt-lever/CATH_395
+       4 4              -> /uvt-lever/CATH_WHT
+       5 5              -> /uvt-lever/SPARE_LEV
+       6 6              -> /uvt-lever/MEAS_SW2
+       7 7              -> GND
+       8 8              -> /uvt-lever/PED
+       9 9              -> /uvt-lever/MON_K
+      10 10             -> GND
+      MP MP             -> GND
+R501  0R  []
+       1                -> /uvt-lever/PED
+       2                -> /uvt-lever/MON_A
+SW501  B3U-1000P  [Omron B3U-1000P]
+       1                -> /uvt-lever/MEAS_SW2
+       2                -> GND
+TP501  TP 1mm  []
+       1 1              -> /uvt-lever/SPARE_LEV

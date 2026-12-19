@@ -1,0 +1,124 @@
+** Drc report for uvt-lever/uvt-lever.kicad_pcb **
+** Created on 2026-11-26 23:38:22 **
+
+** Found 34 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(148.0000 mm, 94.5750 mm): Reference 'D501'
+    @(146.3500 mm, 94.1000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(148.0000 mm, 94.5750 mm): Reference 'D501'
+    @(146.3500 mm, 94.4000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(146.1550 mm, 99.3450 mm): Line on F.Silkscreen
+    @(145.8350 mm, 98.3250 mm): Reference 'D502'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(149.8450 mm, 99.3450 mm): Line on F.Silkscreen
+    @(150.1650 mm, 98.5500 mm): Reference 'D503'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(144.0000 mm, 99.8392 mm): Reference 'C502'
+    @(144.1078 mm, 99.7992 mm): Line on B.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(144.0000 mm, 99.8392 mm): Reference 'C502'
+    @(144.0000 mm, 98.9992 mm): Reference 'C501'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(143.7387 mm, 98.8942 mm): Line on B.Silkscreen
+    @(144.0000 mm, 98.9992 mm): Reference 'C501'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(138.8800 mm, 97.3800 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(138.8800 mm, 102.6200 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(143.1200 mm, 97.3800 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(143.1200 mm, 102.6200 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(145.8350 mm, 98.3250 mm): Reference 'D502'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(150.1650 mm, 98.5500 mm): Reference 'D503'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(144.0000 mm, 99.8392 mm): Reference 'C502'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(146.5000 mm, 101.3292 mm): Reference 'R501'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(144.0000 mm, 98.9992 mm): Reference 'C501'
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(148.0000 mm, 97.5000 mm): Footprint D501
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.0000 mm, 100.0000 mm): Footprint D505
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(139.0000 mm, 91.5000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(139.0000 mm, 108.5000 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(145.8350 mm, 101.2500 mm): Footprint D502
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(150.1650 mm, 101.2500 mm): Footprint D503
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.7557 mm, 100.0000 mm): Footprint J501
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(148.0000 mm, 93.0000 mm): Footprint SW501
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(112.0000 mm, 100.1592 mm): Footprint TP501
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(144.0000 mm, 102.1592 mm): Footprint D506
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(144.0000 mm, 98.1592 mm): Footprint C502
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(146.5000 mm, 100.1592 mm): Footprint R501
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(144.0000 mm, 100.1592 mm): Footprint C501
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(146.1133 mm, 90.8165 mm): Line on Edge.Cuts
+    @(148.0000 mm, 90.5000 mm): Reference 'SW501'
+[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.3000 mm; actual 0.1371 mm)
+    Rule: board setup constraints edge; Severity: error
+    @(150.2871 mm, 92.1597 mm): Line on Edge.Cuts
+    @(149.7000 mm, 93.0000 mm): Pad 2 [GND] of SW501 on F.Cu
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(148.3965 mm, 91.5293 mm): Line on Edge.Cuts
+    @(146.3500 mm, 91.6000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(149.5354 mm, 91.8942 mm): Line on Edge.Cuts
+    @(149.6500 mm, 91.6000 mm): Line on F.Silkscreen
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(148.0000 mm, 97.5000 mm): Footprint D501
+    @(145.8350 mm, 101.2500 mm): Footprint D502
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

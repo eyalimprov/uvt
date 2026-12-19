@@ -1,0 +1,911 @@
+MAIN BOARD (uvt-main) - netlist with pin names (rev A.14 WIP)
+Format: NET  REF.pin(pin name) ...   /sheet/name = net local to that sheet, ? = unnamed
+
++3V3: C105.1  C201.1  C202.1  C320.1  C405.1  C451.1  J201.1(VCC)  R203.1  R404.1  R407.1  R470.1  R603.1  R604.1  R605.1  U102.5(OUT)  U201.10(VCC)  U201.9(VCC_IO)  U305.1(VIN)  U402.10(B)  U402.11(/CLR)  U402.16(VCC)  U406.5(VCC)
++3V3A: C305.1  C308.1  C310.1  C311.1  C322.1  C323.1  FB301.2  R304.1  U301.8(V+)  U302.5(V+)  U303.8(VDD)  U304.3(VDDA)
++3V3_SNS: C312.1  C321.1  C406.1  C904.1  FB301.1  J902.2(3V3)  R309.1  R311.1  R312.1  R903.1  U304.10(VDDD)  U305.5(QOD)  U305.6(VOUT)  U403.14(VCC)  U902.4(VCC)  U903.1(D1+)
++5V_LED: C402.1  C403.1  C407.1  C408.1  J401.1(1)  R401.1  U401.6(VOUT)  U404.4(V+)
+/frontend/?C304.1,R304.2,R305.1,U301.5: C304.1  R304.2  R305.1  U301.5(+)
+/frontend/ADC_AIN0: C302.1  R302.2  U303.4(AIN0)
+/frontend/ADC_AIN1: C309.1  R308.2  U303.5(AIN1)
+/frontend/ADC_AIN2: C307.1  R307.2  U303.6(AIN2)
+/frontend/MON_OUT: C306.2  R306.2  R307.1  U302.1(OUT)
+/frontend/PED_BUF: R303.1  U301.6(-)  U301.7(OUT)
+/frontend/REXT: R310.1  U304.4(REXT)
+/frontend/TIA_IN: C301.1  D301.1(K)  R301.1  U301.2(-)
+/frontend/TIA_OUT: C301.2  R301.2  R302.1  U301.1(OUT)
+/led_power/?C404.1,R404.2,U402.15: C404.1  R404.2  U402.15(RCX)
+/led_power/?C404.2,U402.14: C404.2  U402.14(CX)
+/led_power/?C470.1,R470.2,U402.7: C470.1  R470.2  U402.7(RCX)
+/led_power/?C470.2,U402.6: C470.2  U402.6(CX)
+/led_power/?D402.1,J401.6,R406.2: D402.1  J401.6(6)  R406.2
+/led_power/?R401.2,R402.1,U401.1: R401.2  R402.1  U401.1(FB)
+/led_power/?R409.1,U406.4: R409.1  U406.4(Y)
+/led_power/?U402.4: U402.4(/Q)
+/led_power/?U402.5: U402.5(Q)
+/led_power/?U405.5: U405.5(NC)
+/led_power/BST_EN: R403.1  R409.2  R460.2  U401.2(EN)
+/led_power/LEV_SPARE: J401.5(5)  R408.2  U405.4(D2-)
+/led_power/LOCK_N: U402.12(/Q)  U403.13(B)
+/led_power/SW_BOOST: L401.2  U401.5(SW)
+/led_power/WIN_Q: U402.13(Q)  U402.9(/A)  U403.12(A)  U406.2(B)
+/led_sinks/?C410.1,R410.2,R411.1,U404.3: C410.1  R410.2  R411.1  U404.3(+)
+/led_sinks/?C411.1,R414.1,U404.2: C411.1  R414.1  U404.2(-)
+/led_sinks/?C411.2,R412.1,U404.1: C411.2  R412.1  U404.1(OUT)
+/led_sinks/?C420.1,R420.2,R421.1,U404.5: C420.1  R420.2  R421.1  U404.5(+)
+/led_sinks/?C421.1,R424.1,U404.6: C421.1  R424.1  U404.6(-)
+/led_sinks/?C421.2,R422.1,U404.7: C421.2  R422.1  U404.7(OUT)
+/led_sinks/?C430.1,R430.2,R431.1,U404.10: C430.1  R430.2  R431.1  U404.10(+)
+/led_sinks/?C431.1,R434.1,U404.9: C431.1  R434.1  U404.9(-)
+/led_sinks/?C431.2,R432.1,U404.8: C431.2  R432.1  U404.8(OUT)
+/led_sinks/?Q401.1,R412.2: Q401.1(G)  R412.2
+/led_sinks/?Q401.2,R413.1,R414.2,R415.1: Q401.2(S)  R413.1  R414.2  R415.1
+/led_sinks/?Q402.1,R422.2: Q402.1(G)  R422.2
+/led_sinks/?Q402.2,R423.1,R424.2,R425.1: Q402.2(S)  R423.1  R424.2  R425.1
+/led_sinks/?Q403.1,R432.2: Q403.1(G)  R432.2
+/led_sinks/?Q403.2,R433.1,R434.2,R435.1: Q403.2(S)  R433.1  R434.2  R435.1
+/led_sinks/?R410.1,U403.3: R410.1  U403.3(Y)
+/led_sinks/?R420.1,U403.6: R420.1  U403.6(Y)
+/led_sinks/?R430.1,U403.8: R430.1  U403.8(Y)
+/led_sinks/?U404.13,U404.14: U404.13(-)  U404.14(OUT)
+/mcu/?J201.6: J201.6(SWO)
+/mcu/?TP202.1,U201.28: TP202.1(1)  U201.28(P0.09/NFC1)
+/mcu/?TP205.1,U201.51: TP205.1(1)  U201.51(P1.08)
+/mcu/?TP206.1,U201.52: TP206.1(1)  U201.52(P0.08)
+/mcu/?TP208.1,U201.8: TP208.1(1)  U201.8(P1.00/SWO)
+/mcu/?TP209.1,U201.22: TP209.1(1)  U201.22(P1.05)
+/mcu/?TP210.1,U201.17: TP210.1(1)  U201.17(P0.28/AIN4)
+/mcu/?TP211.1,U201.29: TP211.1(1)  U201.29(P0.10/NFC2)
+/mcu/?TP213.1,U201.33: TP213.1(1)  U201.33(P1.09)
+/mcu/?TP214.1,U201.50: TP214.1(1)  U201.50(P0.20)
+/mcu/?U201.13: U201.13(ANT)
+/mcu/NRESET: D202.1  J201.3(/RESET)  R202.1
+/mcu/NRST_MCU: C215.1  R202.2  R203.2  SW201.1  U201.19(RESET_N)
+/mcu/SWDCLK: J201.4(SWCLK)  U201.11(SWDCLK)
+/mcu/SWDIO: J201.2(SWDIO)  U201.15(SWDIO)
+/mcu/UART_RX: TP204.1(1)  U201.4(P0.16)
+/mcu/UART_TX: TP203.1(1)  U201.1(P0.13)
+/mcu/XL1: C209.1  U201.2(P0.00/XL1)  Y202.1(1)
+/mcu/XL2: C210.1  U201.3(P0.01/XL2)  Y202.2(2)
+/peripherals/?C324.1,U305.4: C324.1  U305.4(CT)
+/peripherals/?U903.4: U903.4(D2-)
+/peripherals/?U903.5: U903.5(NC)
+/power/?D104.2,R111.1,R113.2,U101.1: D104.2(K)  R111.1  R113.2  U101.1(STAT)
+/power/?D104.3,R113.1: D104.3(A)  R113.1
+/power/?D104.4,R107.2: D104.4(A)  R107.2
+/power/?J101.A8: J101.A8(SBU1)
+/power/?J101.B8: J101.B8(SBU2)
+/power/?R103.1,U101.5: R103.1  U101.5(PROG)
+/power/?U102.4: U102.4(NC)
+/power/CC1: J101.A5(CC1)  R101.1
+/power/CC2: J101.B5(CC2)  R102.1
+/power/USB_SHIELD: C107.1  J101.S1(SHIELD)  R108.1
+/ui/?BZ601.1,D604.1,R606.2: BZ601.1(+)  D604.1(K)  R606.2
+/ui/?BZ601.2,D604.2,Q601.3: BZ601.2(-)  D604.2(A)  Q601.3(D)
+/ui/?C703.1,U701.4: C703.1  U701.4(CT)
+/ui/?D601.1,R601.1,SW601.2: D601.1  R601.1  SW601.2
+/ui/?D602.1,R602.1,SW602.2: D602.1  R602.1  SW602.2
+/ui/?D603.2,R605.2: D603.2(A)  R605.2
+/ui/?J701.5: J701.5(MISO)
+/ui/?Q601.1,R607.2: Q601.1(G)  R607.2
+/ui/?U702.5: U702.5(NC)
+/ui/DISP_3V: J701.10(SDCS)  J701.2(3V)
+/ui/TFT_CS: J701.7(TFTCS)  R703.2  U702.3(D2+)
+/ui/TFT_DC: J701.9(DC)  R704.2  U702.4(D2-)
+/ui/TFT_LIT: D701.1  J701.11(LIT)  R705.2
+/ui/TFT_MOSI: J701.6(MOSI)  R702.2  U702.6(D1-)
+/ui/TFT_NRST: J701.8(RST)  R707.2
+/ui/TFT_SCK: J701.4(SCK)  R701.2  U702.1(D1+)
+/ui/VDISP: C702.1  J701.1(Vin)  U701.5(QOD)  U701.6(VOUT)
+ADC_RDY: R309.2  U201.37(P1.06)  U303.2(ALERT//RDY)
+ARM_WIN: U403.1(A)  U403.11(Y)  U403.4(A)  U403.9(A)
+BOOST_EN: R460.1  U201.34(P0.14)  U406.1(A)
+BUZZER: R607.1  R608.1  U201.23(P0.29/AIN5)
+CATH_365: J401.2(2)  Q401.3(D)  U405.1(D1+)
+CATH_395: J401.3(3)  Q402.3(D)  U405.6(D1-)
+CATH_WHT: J401.4(4)  Q403.3(D)  U405.3(D2+)
+CHG_STAT: R111.2  R112.1  U201.25(P0.04/AIN2)
+DISP_CS: R703.1  U201.44(P0.27)
+DISP_DC: R704.1  U201.45(P0.07)
+DISP_EN: R706.1  U201.5(P0.17)  U701.3(ON)
+DISP_LITE: R705.1  U201.48(P0.21)
+DISP_MOSI: R702.1  U201.43(P0.15)
+DISP_SCK: R701.1  U201.42(P0.26)
+EN_365: R416.1  U201.39(P1.07)  U403.2(B)
+EN_395: R426.1  U201.40(P0.19)  U403.5(B)
+EN_WHT: R436.1  U201.41(P1.03)  U403.10(B)
+GND: C101.2  C102.2  C103.2  C105.2  C106.2  C107.2  C201.2  C202.2  C203.2  C209.2  C210.2  C215.2  C302.2  C303.2  C304.2  C305.2  C307.2  C308.2  C309.2  C310.2  C311.2  C312.2  C320.2  C321.2  C322.2  C323.2  C324.2  C401.2  C402.2  C403.2  C405.2  C406.2  C407.2  C408.2  C409.2  C410.2  C420.2  C430.2  C450.2  C451.2  C601.2  C602.2  C603.2  C701.2  C702.2  C703.2  C903.2  C904.2  D104.1(K)  D105.2(A)  D202.2  D402.2  D601.2  D602.2  D701.2  J101.A1(GND)  J101.A12(GND)  J101.B1(GND)  J101.B12(GND)  J102.2(BAT-)  J201.5(GND)  J401.10(10)  J401.7(7)  J401.MP(MP)  J701.3(GND)  J902.1(GND)  J902.MP(MP)  Q601.2(S)  R101.2  R102.2  R103.2  R106.2  R108.2  R112.2  R305.2  R310.2  R402.2  R403.2  R405.2  R411.2  R413.2  R416.2  R421.2  R423.2  R426.2  R431.2  R433.2  R436.2  R608.2  R706.2  R904.2  SH301.1(GND)  SW201.2  SW601.1  SW602.1  U101.2(VSS)  U102.2(GND)  U103.2(GND)  U201.12(GND)  U201.14(GND)  U201.26(GND)  U201.30(GND)  U201.53(GND)  U201.56(GND)  U201.57(GND)  U201.58(GND)  U201.59(GND)  U201.6(GND)  U201.60(GND)  U201.61(GND)  U201.62(GND)  U201.63(GND)  U201.64(GND)  U201.65(GND)  U201.66(GND)  U201.67(GND)  U201.68(GND)  U201.69(GND)  U201.70(GND)  U201.71(GND)  U301.4(V-)  U302.2(V-)  U303.1(ADDR)  U303.3(GND)  U304.1(VSSA)  U304.11(VSSD)  U304.14(A0)  U304.15(VSSA)  U304.16(VSSA)  U304.2(VSSA)  U304.5(VSSA)  U304.6(VSSA)  U304.7(A1)  U305.2(GND)  U401.4(GND)  U402.1(/A)  U402.8(GND)  U403.7(GND)  U404.11(V-)  U404.12(+)  U405.2(GND)  U406.3(GND)  U701.2(GND)  U702.2(GND)  U902.2(GND)  U902.5(WP)  U903.2(GND)
+HWREV: C903.1  R903.2  R904.1  U201.27(P0.05/AIN3)
+I2C_SCL: J902.4(SCL)  R312.2  U201.47(P0.06)  U303.10(SCL)  U304.13(SCL)  U902.1(SCL)  U903.3(D2+)
+I2C_SDA: J902.3(SDA)  R311.2  U201.46(P0.12)  U303.9(SDA)  U304.12(SDA)  U902.3(SDA)  U903.6(D1-)
+ISENSE: C409.1  R308.1  R415.2  R425.2  R435.2
+LED_ARM: R405.1  U201.7(P1.01)  U402.2(B)  U402.3(/CLR)
+MEAS_SW1: C601.1  R601.2  R603.2  U201.16(P0.03/AIN1)
+MEAS_SW2: C450.1  R406.1  R407.2  U201.20(P0.31/AIN7)
+MON_K: C306.1  J401.9(9)  R306.1  U302.4(-)
+PED: C303.1  D301.2(A)  J401.8(8)  R303.2  U301.3(+)  U302.3(+)  U303.7(AIN3)
+SNS_EN: U201.35(P1.04)  U305.3(ON)
+SPARE_LEV: R408.1  U201.38(P0.25)
+STATUS_LED: D603.1(K)  U201.24(P0.30/AIN6)
+TFT_RST: R707.1  U201.32(P0.11)
+USB_DN: J101.A7(D-)  J101.B7(D-)  U103.3(I/O2)  U103.4(I/O2)  U201.55(USB_DM)
+USB_DP: J101.A6(D+)  J101.B6(D+)  U103.1(I/O1)  U103.6(I/O1)  U201.54(USB_DP)
+USER_BTN: C602.1  R602.2  R604.2  U201.21(P0.23)
+UV_READY: U201.36(P1.02)  U304.9(READY)
+UV_SYN: U201.49(P0.22)  U304.8(SYN)
+VBAT: C102.1  C103.1  C401.1  C603.1  C701.1  J102.1(BAT+)  L401.1  R105.1  R606.1  U101.3(VBAT)  U102.1(IN)  U102.3(EN)  U401.3(VIN)  U701.1(VIN)
+VBAT_SENSE: C106.1  R105.2  R106.1  U201.18(P0.02/AIN0)
+VBUS: C101.1  C203.1  D105.1(K)  J101.A4(VBUS)  J101.A9(VBUS)  J101.B4(VBUS)  J101.B9(VBUS)  R107.1  U101.4(VDD)  U103.5(VBUS)  U201.31(VBUS)
+
+MAIN BOARD (uvt-main) - pin to net, per part
+
+BZ601  CMT-5023S-SMT-TR  [Same Sky CMT-5023S-SMT-TR]
+       1 +              -> /ui/?BZ601.1,D604.1,R606.2
+       2 -              -> /ui/?BZ601.2,D604.2,Q601.3
+C101  4.7u  []
+       1                -> VBUS
+       2                -> GND
+C102  4.7u  []
+       1                -> VBAT
+       2                -> GND
+C103  1u  []
+       1                -> VBAT
+       2                -> GND
+C105  2.2u  []
+       1                -> +3V3
+       2                -> GND
+C106  100n  []
+       1                -> VBAT_SENSE
+       2                -> GND
+C107  4.7n 50V  []
+       1                -> /power/USB_SHIELD
+       2                -> GND
+C201  100n  []
+       1                -> +3V3
+       2                -> GND
+C202  4.7u  []
+       1                -> +3V3
+       2                -> GND
+C203  4.7u 10V  []
+       1                -> VBUS
+       2                -> GND
+C209  12p  []
+       1                -> /mcu/XL1
+       2                -> GND
+C210  12p  []
+       1                -> /mcu/XL2
+       2                -> GND
+C215  10n  []
+       1                -> /mcu/NRST_MCU
+       2                -> GND
+C301  10p C0G  []
+       1                -> /frontend/TIA_IN
+       2                -> /frontend/TIA_OUT
+C302  10n C0G  []
+       1                -> /frontend/ADC_AIN0
+       2                -> GND
+C303  1u 10V  []
+       1                -> PED
+       2                -> GND
+C304  100n  []
+       1                -> /frontend/?C304.1,R304.2,R305.1,U301.5
+       2                -> GND
+C305  100n  []
+       1                -> +3V3A
+       2                -> GND
+C306  10p C0G  []
+       1                -> MON_K
+       2                -> /frontend/MON_OUT
+C307  10n C0G  []
+       1                -> /frontend/ADC_AIN2
+       2                -> GND
+C308  100n  []
+       1                -> +3V3A
+       2                -> GND
+C309  100n  []
+       1                -> /frontend/ADC_AIN1
+       2                -> GND
+C310  100n  []
+       1                -> +3V3A
+       2                -> GND
+C311  100n  []
+       1                -> +3V3A
+       2                -> GND
+C312  100n  []
+       1                -> +3V3_SNS
+       2                -> GND
+C320  1u  []
+       1                -> +3V3
+       2                -> GND
+C321  1u  []
+       1                -> +3V3_SNS
+       2                -> GND
+C322  4.7u  []
+       1                -> +3V3A
+       2                -> GND
+C323  100n  []
+       1                -> +3V3A
+       2                -> GND
+C324  1n 50V  []
+       1                -> /peripherals/?C324.1,U305.4
+       2                -> GND
+C401  10u 10V  []
+       1                -> VBAT
+       2                -> GND
+C402  22u  []
+       1                -> +5V_LED
+       2                -> GND
+C403  22u  []
+       1                -> +5V_LED
+       2                -> GND
+C404  220n C0G  [C0G 5 % >= 16 V]
+       1                -> /led_power/?C404.1,R404.2,U402.15
+       2                -> /led_power/?C404.2,U402.14
+C405  100n  []
+       1                -> +3V3
+       2                -> GND
+C406  100n  []
+       1                -> +3V3_SNS
+       2                -> GND
+C407  100n  []
+       1                -> +5V_LED
+       2                -> GND
+C408  1u  []
+       1                -> +5V_LED
+       2                -> GND
+C409  10n  []
+       1                -> ISENSE
+       2                -> GND
+C410  10n  []
+       1                -> /led_sinks/?C410.1,R410.2,R411.1,U404.3
+       2                -> GND
+C411  220p C0G  []
+       1                -> /led_sinks/?C411.1,R414.1,U404.2
+       2                -> /led_sinks/?C411.2,R412.1,U404.1
+C420  10n  []
+       1                -> /led_sinks/?C420.1,R420.2,R421.1,U404.5
+       2                -> GND
+C421  220p C0G  []
+       1                -> /led_sinks/?C421.1,R424.1,U404.6
+       2                -> /led_sinks/?C421.2,R422.1,U404.7
+C430  10n  []
+       1                -> /led_sinks/?C430.1,R430.2,R431.1,U404.10
+       2                -> GND
+C431  220p C0G  []
+       1                -> /led_sinks/?C431.1,R434.1,U404.9
+       2                -> /led_sinks/?C431.2,R432.1,U404.8
+C450  470n  []
+       1                -> MEAS_SW2
+       2                -> GND
+C451  100n  []
+       1                -> +3V3
+       2                -> GND
+C470  1u C0G  [C0G 5 % >= 16 V]
+       1                -> /led_power/?C470.1,R470.2,U402.7
+       2                -> /led_power/?C470.2,U402.6
+C601  470n  []
+       1                -> MEAS_SW1
+       2                -> GND
+C602  470n  []
+       1                -> USER_BTN
+       2                -> GND
+C603  10u 10V  []
+       1                -> VBAT
+       2                -> GND
+C701  1u  []
+       1                -> VBAT
+       2                -> GND
+C702  1u  []
+       1                -> /ui/VDISP
+       2                -> GND
+C703  1n 50V  []
+       1                -> /ui/?C703.1,U701.4
+       2                -> GND
+C903  100n  []
+       1                -> HWREV
+       2                -> GND
+C904  100n  []
+       1                -> +3V3_SNS
+       2                -> GND
+D104  LTST-C195KGKFKT  [Lite-On LTST-C195KGKFKT]
+       1 K              -> GND
+       2 K              -> /power/?D104.2,R111.1,R113.2,U101.1
+       3 A              -> /power/?D104.3,R113.1
+       4 A              -> /power/?D104.4,R107.2
+D105  SMF5.0A  [Littelfuse SMF5.0A]
+       1 K              -> VBUS
+       2 A              -> GND
+D202  PESD5V0S1BB,115  [Nexperia PESD5V0S1BB,115]
+       1                -> /mcu/NRESET
+       2                -> GND
+D301  S1227-33BR  [Hamamatsu S1227-33BR]
+       1 K              -> /frontend/TIA_IN
+       2 A              -> PED
+D402  PESD5V0S1BB,115  [Nexperia PESD5V0S1BB,115]
+       1                -> /led_power/?D402.1,J401.6,R406.2
+       2                -> GND
+D601  PESD5V0S1BB,115  [Nexperia PESD5V0S1BB,115]
+       1                -> /ui/?D601.1,R601.1,SW601.2
+       2                -> GND
+D602  PESD5V0S1BB,115  [Nexperia PESD5V0S1BB,115]
+       1                -> /ui/?D602.1,R602.1,SW602.2
+       2                -> GND
+D603  APTD1608LZGCK  [Kingbright APTD1608LZGCK]
+       1 K              -> STATUS_LED
+       2 A              -> /ui/?D603.2,R605.2
+D604  BAT760,115  [Nexperia BAT760,115]
+       1 K              -> /ui/?BZ601.1,D604.1,R606.2
+       2 A              -> /ui/?BZ601.2,D604.2,Q601.3
+D701  PESD5V0S1BB,115  [Nexperia PESD5V0S1BB,115]
+       1                -> /ui/TFT_LIT
+       2                -> GND
+FB301  600R@100MHz  [Murata BLM15AG601SN1D]
+       1                -> +3V3_SNS
+       2                -> +3V3A
+J101  USB4105-GF-A  [GCT USB4105-GF-A]
+      A1 GND            -> GND
+      A4 VBUS           -> VBUS
+      A5 CC1            -> /power/CC1
+      A6 D+             -> USB_DP
+      A7 D-             -> USB_DN
+      A8 SBU1           -> NC (no connect)
+      A9 VBUS           -> VBUS
+      B1 GND            -> GND
+      B4 VBUS           -> VBUS
+      B5 CC2            -> /power/CC2
+      B6 D+             -> USB_DP
+      B7 D-             -> USB_DN
+      B8 SBU2           -> NC (no connect)
+      B9 VBUS           -> VBUS
+      S1 SHIELD         -> /power/USB_SHIELD
+     A12 GND            -> GND
+     B12 GND            -> GND
+J102  S2B-PH-K-S(LF)(SN)  [JST S2B-PH-K-S(LF)(SN)]
+       1 BAT+           -> VBAT
+       2 BAT-           -> GND
+J201  TC2030-IDC-NL  [Tag-Connect TC2030-IDC-NL (cable only, no part)]
+       1 VCC            -> +3V3
+       2 SWDIO          -> /mcu/SWDIO
+       3 /RESET         -> /mcu/NRESET
+       4 SWCLK          -> /mcu/SWDCLK
+       5 GND            -> GND
+       6 SWO            -> NC (no connect)
+J401  SM10B-SURS-TF(LF)(SN)  [JST SM10B-SURS-TF(LF)(SN)]
+       1 1              -> +5V_LED
+       2 2              -> CATH_365
+       3 3              -> CATH_395
+       4 4              -> CATH_WHT
+       5 5              -> /led_power/LEV_SPARE
+       6 6              -> /led_power/?D402.1,J401.6,R406.2
+       7 7              -> GND
+       8 8              -> PED
+       9 9              -> MON_K
+      10 10             -> GND
+      MP MP             -> GND
+J701  PPTC111LFBN-RC  [Sullins PPTC111LFBN-RC]
+       1 Vin            -> /ui/VDISP
+       2 3V             -> /ui/DISP_3V
+       3 GND            -> GND
+       4 SCK            -> /ui/TFT_SCK
+       5 MISO           -> NC (no connect)
+       6 MOSI           -> /ui/TFT_MOSI
+       7 TFTCS          -> /ui/TFT_CS
+       8 RST            -> /ui/TFT_NRST
+       9 DC             -> /ui/TFT_DC
+      10 SDCS           -> /ui/DISP_3V
+      11 LIT            -> /ui/TFT_LIT
+J902  SM04B-SRSS-TB(LF)(SN)  [JST SM04B-SRSS-TB(LF)(SN)]
+       1 GND            -> GND
+       2 3V3            -> +3V3_SNS
+       3 SDA            -> I2C_SDA
+       4 SCL            -> I2C_SCL
+      MP MP             -> GND
+L401  1uH Isat>2A  [Murata DFE252012F-1R0M=P2]
+       1                -> VBAT
+       2                -> /led_power/SW_BOOST
+Q401  AO3400A  [AOS AO3400A]
+       1 G              -> /led_sinks/?Q401.1,R412.2
+       2 S              -> /led_sinks/?Q401.2,R413.1,R414.2,R415.1
+       3 D              -> CATH_365
+Q402  AO3400A  [AOS AO3400A]
+       1 G              -> /led_sinks/?Q402.1,R422.2
+       2 S              -> /led_sinks/?Q402.2,R423.1,R424.2,R425.1
+       3 D              -> CATH_395
+Q403  AO3400A  [AOS AO3400A]
+       1 G              -> /led_sinks/?Q403.1,R432.2
+       2 S              -> /led_sinks/?Q403.2,R433.1,R434.2,R435.1
+       3 D              -> CATH_WHT
+Q601  AO3400A  [AOS AO3400A]
+       1 G              -> /ui/?Q601.1,R607.2
+       2 S              -> GND
+       3 D              -> /ui/?BZ601.2,D604.2,Q601.3
+R101  5.1k  []
+       1                -> /power/CC1
+       2                -> GND
+R102  5.1k  []
+       1                -> /power/CC2
+       2                -> GND
+R103  3.3k  []
+       1                -> /power/?R103.1,U101.5
+       2                -> GND
+R105  4.7M  []
+       1                -> VBAT
+       2                -> VBAT_SENSE
+R106  4.7M  []
+       1                -> VBAT_SENSE
+       2                -> GND
+R107  1.5k  []
+       1                -> VBUS
+       2                -> /power/?D104.4,R107.2
+R108  1M  []
+       1                -> /power/USB_SHIELD
+       2                -> GND
+R111  100k  []
+       1                -> /power/?D104.2,R111.1,R113.2,U101.1
+       2                -> CHG_STAT
+R112  150k  []
+       1                -> CHG_STAT
+       2                -> GND
+R113  1.5k  []
+       1                -> /power/?D104.3,R113.1
+       2                -> /power/?D104.2,R111.1,R113.2,U101.1
+R202  1k  []
+       1                -> /mcu/NRESET
+       2                -> /mcu/NRST_MCU
+R203  10k  []
+       1                -> +3V3
+       2                -> /mcu/NRST_MCU
+R301  200k 1%  []
+       1                -> /frontend/TIA_IN
+       2                -> /frontend/TIA_OUT
+R302  1k  []
+       1                -> /frontend/TIA_OUT
+       2                -> /frontend/ADC_AIN0
+R303  100R  []
+       1                -> /frontend/PED_BUF
+       2                -> PED
+R304  430k  []
+       1                -> +3V3A
+       2                -> /frontend/?C304.1,R304.2,R305.1,U301.5
+R305  10k  []
+       1                -> /frontend/?C304.1,R304.2,R305.1,U301.5
+       2                -> GND
+R306  1M  []
+       1                -> MON_K
+       2                -> /frontend/MON_OUT
+R307  1k  []
+       1                -> /frontend/MON_OUT
+       2                -> /frontend/ADC_AIN2
+R308  1k  []
+       1                -> ISENSE
+       2                -> /frontend/ADC_AIN1
+R309  10k  []
+       1                -> +3V3_SNS
+       2                -> ADC_RDY
+R310  3.3M 1%  []
+       1                -> /frontend/REXT
+       2                -> GND
+R311  2.2k  []
+       1                -> +3V3_SNS
+       2                -> I2C_SDA
+R312  2.2k  []
+       1                -> +3V3_SNS
+       2                -> I2C_SCL
+R401  732k 1%  []
+       1                -> +5V_LED
+       2                -> /led_power/?R401.2,R402.1,U401.1
+R402  100k 1%  []
+       1                -> /led_power/?R401.2,R402.1,U401.1
+       2                -> GND
+R403  1M  []
+       1                -> /led_power/BST_EN
+       2                -> GND
+R404  1M 1%  []
+       1                -> +3V3
+       2                -> /led_power/?C404.1,R404.2,U402.15
+R405  100k  []
+       1                -> LED_ARM
+       2                -> GND
+R406  1k  []
+       1                -> MEAS_SW2
+       2                -> /led_power/?D402.1,J401.6,R406.2
+R407  22k  []
+       1                -> +3V3
+       2                -> MEAS_SW2
+R408  100R  []
+       1                -> SPARE_LEV
+       2                -> /led_power/LEV_SPARE
+R409  0R DNP  []  DNP
+       1                -> /led_power/?R409.1,U406.4
+       2                -> /led_power/BST_EN
+R410  56k 1%  []
+       1                -> /led_sinks/?R410.1,U403.3
+       2                -> /led_sinks/?C410.1,R410.2,R411.1,U404.3
+R411  10k 1%  []
+       1                -> /led_sinks/?C410.1,R410.2,R411.1,U404.3
+       2                -> GND
+R412  100R  []
+       1                -> /led_sinks/?C411.2,R412.1,U404.1
+       2                -> /led_sinks/?Q401.1,R412.2
+R413  10R 1%  []
+       1                -> /led_sinks/?Q401.2,R413.1,R414.2,R415.1
+       2                -> GND
+R414  1k  []
+       1                -> /led_sinks/?C411.1,R414.1,U404.2
+       2                -> /led_sinks/?Q401.2,R413.1,R414.2,R415.1
+R415  10k 1%  []
+       1                -> /led_sinks/?Q401.2,R413.1,R414.2,R415.1
+       2                -> ISENSE
+R416  100k  []
+       1                -> EN_365
+       2                -> GND
+R420  150k 1%  []
+       1                -> /led_sinks/?R420.1,U403.6
+       2                -> /led_sinks/?C420.1,R420.2,R421.1,U404.5
+R421  10k 1%  []
+       1                -> /led_sinks/?C420.1,R420.2,R421.1,U404.5
+       2                -> GND
+R422  100R  []
+       1                -> /led_sinks/?C421.2,R422.1,U404.7
+       2                -> /led_sinks/?Q402.1,R422.2
+R423  10R 1%  []
+       1                -> /led_sinks/?Q402.2,R423.1,R424.2,R425.1
+       2                -> GND
+R424  1k  []
+       1                -> /led_sinks/?C421.1,R424.1,U404.6
+       2                -> /led_sinks/?Q402.2,R423.1,R424.2,R425.1
+R425  10k 1%  []
+       1                -> /led_sinks/?Q402.2,R423.1,R424.2,R425.1
+       2                -> ISENSE
+R426  100k  []
+       1                -> EN_395
+       2                -> GND
+R430  330k 1%  []
+       1                -> /led_sinks/?R430.1,U403.8
+       2                -> /led_sinks/?C430.1,R430.2,R431.1,U404.10
+R431  10k 1%  []
+       1                -> /led_sinks/?C430.1,R430.2,R431.1,U404.10
+       2                -> GND
+R432  100R  []
+       1                -> /led_sinks/?C431.2,R432.1,U404.8
+       2                -> /led_sinks/?Q403.1,R432.2
+R433  10R 1%  []
+       1                -> /led_sinks/?Q403.2,R433.1,R434.2,R435.1
+       2                -> GND
+R434  1k  []
+       1                -> /led_sinks/?C431.1,R434.1,U404.9
+       2                -> /led_sinks/?Q403.2,R433.1,R434.2,R435.1
+R435  10k 1%  []
+       1                -> /led_sinks/?Q403.2,R433.1,R434.2,R435.1
+       2                -> ISENSE
+R436  100k  []
+       1                -> EN_WHT
+       2                -> GND
+R460  0R  []
+       1                -> BOOST_EN
+       2                -> /led_power/BST_EN
+R470  1M 1%  []
+       1                -> +3V3
+       2                -> /led_power/?C470.1,R470.2,U402.7
+R601  1k  []
+       1                -> /ui/?D601.1,R601.1,SW601.2
+       2                -> MEAS_SW1
+R602  1k  []
+       1                -> /ui/?D602.1,R602.1,SW602.2
+       2                -> USER_BTN
+R603  22k  []
+       1                -> +3V3
+       2                -> MEAS_SW1
+R604  22k  []
+       1                -> +3V3
+       2                -> USER_BTN
+R605  7.5k  []
+       1                -> +3V3
+       2                -> /ui/?D603.2,R605.2
+R606  4.7R 1206  []
+       1                -> VBAT
+       2                -> /ui/?BZ601.1,D604.1,R606.2
+R607  100R  []
+       1                -> BUZZER
+       2                -> /ui/?Q601.1,R607.2
+R608  100k  []
+       1                -> BUZZER
+       2                -> GND
+R701  33R  []
+       1                -> DISP_SCK
+       2                -> /ui/TFT_SCK
+R702  33R  []
+       1                -> DISP_MOSI
+       2                -> /ui/TFT_MOSI
+R703  33R  []
+       1                -> DISP_CS
+       2                -> /ui/TFT_CS
+R704  33R  []
+       1                -> DISP_DC
+       2                -> /ui/TFT_DC
+R705  100R  []
+       1                -> DISP_LITE
+       2                -> /ui/TFT_LIT
+R706  1M  []
+       1                -> DISP_EN
+       2                -> GND
+R707  100R  []
+       1                -> TFT_RST
+       2                -> /ui/TFT_NRST
+R903  100k  []
+       1                -> +3V3_SNS
+       2                -> HWREV
+R904  10k  []
+       1                -> HWREV
+       2                -> GND
+SH301  Shield TBD  [TBD after placement (clip-type)]  DNP
+       1 GND            -> GND
+SW201  Alps SKRPABE010  [Alps SKRPABE010]
+       1                -> /mcu/NRST_MCU
+       2                -> GND
+SW601  B3U-1000P  [Omron B3U-1000P]
+       1                -> GND
+       2                -> /ui/?D601.1,R601.1,SW601.2
+SW602  TL3342F160QG  [E-Switch TL3342F160QG]
+       1                -> GND
+       2                -> /ui/?D602.1,R602.1,SW602.2
+TP202  TP 1mm  []
+       1 1              -> /mcu/?TP202.1,U201.28
+TP203  TP 1mm  []
+       1 1              -> /mcu/UART_TX
+TP204  TP 1mm  []
+       1 1              -> /mcu/UART_RX
+TP205  TP 1mm  []
+       1 1              -> /mcu/?TP205.1,U201.51
+TP206  TP 1mm  []
+       1 1              -> /mcu/?TP206.1,U201.52
+TP208  TP 1mm  []
+       1 1              -> /mcu/?TP208.1,U201.8
+TP209  TP 1mm  []
+       1 1              -> /mcu/?TP209.1,U201.22
+TP210  TP 1mm  []
+       1 1              -> /mcu/?TP210.1,U201.17
+TP211  TP 1mm  []
+       1 1              -> /mcu/?TP211.1,U201.29
+TP213  TP 1mm  []
+       1 1              -> /mcu/?TP213.1,U201.33
+TP214  TP 1mm  []
+       1 1              -> /mcu/?TP214.1,U201.50
+U101  MCP73831T-2ACI/OT  [Microchip MCP73831T-2ACI/OT]
+       1 STAT           -> /power/?D104.2,R111.1,R113.2,U101.1
+       2 VSS            -> GND
+       3 VBAT           -> VBAT
+       4 VDD            -> VBUS
+       5 PROG           -> /power/?R103.1,U101.5
+U102  TPS7A0233DBVR  [TI TPS7A0233DBVR]
+       1 IN             -> VBAT
+       2 GND            -> GND
+       3 EN             -> VBAT
+       4 NC             -> NC (no connect)
+       5 OUT            -> +3V3
+U103  USBLC6-2SC6  [ST USBLC6-2SC6]
+       1 I/O1           -> USB_DP
+       2 GND            -> GND
+       3 I/O2           -> USB_DN
+       4 I/O2           -> USB_DN
+       5 VBUS           -> VBUS
+       6 I/O1           -> USB_DP
+U201  u-blox NINA-B406-00B  [u-blox NINA-B406-00B]
+       1 P0.13          -> /mcu/UART_TX
+       2 P0.00/XL1      -> /mcu/XL1
+       3 P0.01/XL2      -> /mcu/XL2
+       4 P0.16          -> /mcu/UART_RX
+       5 P0.17          -> DISP_EN
+       6 GND            -> GND
+       7 P1.01          -> LED_ARM
+       8 P1.00/SWO      -> /mcu/?TP208.1,U201.8
+       9 VCC_IO         -> +3V3
+      10 VCC            -> +3V3
+      11 SWDCLK         -> /mcu/SWDCLK
+      12 GND            -> GND
+      13 ANT            -> NC (no connect)
+      14 GND            -> GND
+      15 SWDIO          -> /mcu/SWDIO
+      16 P0.03/AIN1     -> MEAS_SW1
+      17 P0.28/AIN4     -> /mcu/?TP210.1,U201.17
+      18 P0.02/AIN0     -> VBAT_SENSE
+      19 RESET_N        -> /mcu/NRST_MCU
+      20 P0.31/AIN7     -> MEAS_SW2
+      21 P0.23          -> USER_BTN
+      22 P1.05          -> /mcu/?TP209.1,U201.22
+      23 P0.29/AIN5     -> BUZZER
+      24 P0.30/AIN6     -> STATUS_LED
+      25 P0.04/AIN2     -> CHG_STAT
+      26 GND            -> GND
+      27 P0.05/AIN3     -> HWREV
+      28 P0.09/NFC1     -> /mcu/?TP202.1,U201.28
+      29 P0.10/NFC2     -> /mcu/?TP211.1,U201.29
+      30 GND            -> GND
+      31 VBUS           -> VBUS
+      32 P0.11          -> TFT_RST
+      33 P1.09          -> /mcu/?TP213.1,U201.33
+      34 P0.14          -> BOOST_EN
+      35 P1.04          -> SNS_EN
+      36 P1.02          -> UV_READY
+      37 P1.06          -> ADC_RDY
+      38 P0.25          -> SPARE_LEV
+      39 P1.07          -> EN_365
+      40 P0.19          -> EN_395
+      41 P1.03          -> EN_WHT
+      42 P0.26          -> DISP_SCK
+      43 P0.15          -> DISP_MOSI
+      44 P0.27          -> DISP_CS
+      45 P0.07          -> DISP_DC
+      46 P0.12          -> I2C_SDA
+      47 P0.06          -> I2C_SCL
+      48 P0.21          -> DISP_LITE
+      49 P0.22          -> UV_SYN
+      50 P0.20          -> /mcu/?TP214.1,U201.50
+      51 P1.08          -> /mcu/?TP205.1,U201.51
+      52 P0.08          -> /mcu/?TP206.1,U201.52
+      53 GND            -> GND
+      54 USB_DP         -> USB_DP
+      55 USB_DM         -> USB_DN
+      56 GND            -> GND
+      57 GND            -> GND
+      58 GND            -> GND
+      59 GND            -> GND
+      60 GND            -> GND
+      61 GND            -> GND
+      62 GND            -> GND
+      63 GND            -> GND
+      64 GND            -> GND
+      65 GND            -> GND
+      66 GND            -> GND
+      67 GND            -> GND
+      68 GND            -> GND
+      69 GND            -> GND
+      70 GND            -> GND
+      71 GND            -> GND
+U301  OPA2392IDGKR  [TI OPA2392IDGKR]
+       1 OUT            -> /frontend/TIA_OUT
+       2 -              -> /frontend/TIA_IN
+       3 +              -> PED
+       4 V-             -> GND
+       5 +              -> /frontend/?C304.1,R304.2,R305.1,U301.5
+       6 -              -> /frontend/PED_BUF
+       7 OUT            -> /frontend/PED_BUF
+       8 V+             -> +3V3A
+U302  OPA392IDBVR  [TI OPA392IDBVR]
+       1 OUT            -> /frontend/MON_OUT
+       2 V-             -> GND
+       3 +              -> PED
+       4 -              -> MON_K
+       5 V+             -> +3V3A
+U303  ADS1115IDGSR  [TI ADS1115IDGSR]
+       1 ADDR           -> GND
+       2 ALERT//RDY     -> ADC_RDY
+       3 GND            -> GND
+       4 AIN0           -> /frontend/ADC_AIN0
+       5 AIN1           -> /frontend/ADC_AIN1
+       6 AIN2           -> /frontend/ADC_AIN2
+       7 AIN3           -> PED
+       8 VDD            -> +3V3A
+       9 SDA            -> I2C_SDA
+      10 SCL            -> I2C_SCL
+U304  AS7331-AQFM OLGA16 LF T&R  [ams OSRAM AS7331-AQFM OLGA16 LF T&R]
+       1 VSSA           -> GND
+       2 VSSA           -> GND
+       3 VDDA           -> +3V3A
+       4 REXT           -> /frontend/REXT
+       5 VSSA           -> GND
+       6 VSSA           -> GND
+       7 A1             -> GND
+       8 SYN            -> UV_SYN
+       9 READY          -> UV_READY
+      10 VDDD           -> +3V3_SNS
+      11 VSSD           -> GND
+      12 SDA            -> I2C_SDA
+      13 SCL            -> I2C_SCL
+      14 A0             -> GND
+      15 VSSA           -> GND
+      16 VSSA           -> GND
+U305  TPS22917DBVR  [TI TPS22917DBVR]
+       1 VIN            -> +3V3
+       2 GND            -> GND
+       3 ON             -> SNS_EN
+       4 CT             -> /peripherals/?C324.1,U305.4
+       5 QOD            -> +3V3_SNS
+       6 VOUT           -> +3V3_SNS
+U401  TPS61023DRLR  [TI TPS61023DRLR]
+       1 FB             -> /led_power/?R401.2,R402.1,U401.1
+       2 EN             -> /led_power/BST_EN
+       3 VIN            -> VBAT
+       4 GND            -> GND
+       5 SW             -> /led_power/SW_BOOST
+       6 VOUT           -> +5V_LED
+U402  SN74LV221APWR  [TI SN74LV221APWR]
+       1 /A             -> GND
+       2 B              -> LED_ARM
+       3 /CLR           -> LED_ARM
+       4 /Q             -> NC (no connect)
+       5 Q              -> NC (no connect)
+       6 CX             -> /led_power/?C470.2,U402.6
+       7 RCX            -> /led_power/?C470.1,R470.2,U402.7
+       8 GND            -> GND
+       9 /A             -> /led_power/WIN_Q
+      10 B              -> +3V3
+      11 /CLR           -> +3V3
+      12 /Q             -> /led_power/LOCK_N
+      13 Q              -> /led_power/WIN_Q
+      14 CX             -> /led_power/?C404.2,U402.14
+      15 RCX            -> /led_power/?C404.1,R404.2,U402.15
+      16 VCC            -> +3V3
+U403  SN74LVC08APWR  [TI SN74LVC08APWR]
+       1 A              -> ARM_WIN
+       2 B              -> EN_365
+       3 Y              -> /led_sinks/?R410.1,U403.3
+       4 A              -> ARM_WIN
+       5 B              -> EN_395
+       6 Y              -> /led_sinks/?R420.1,U403.6
+       7 GND            -> GND
+       8 Y              -> /led_sinks/?R430.1,U403.8
+       9 A              -> ARM_WIN
+      10 B              -> EN_WHT
+      11 Y              -> ARM_WIN
+      12 A              -> /led_power/WIN_Q
+      13 B              -> /led_power/LOCK_N
+      14 VCC            -> +3V3_SNS
+U404  OPA4392IPWR  [TI OPA4392IPWR]
+       1 OUT            -> /led_sinks/?C411.2,R412.1,U404.1
+       2 -              -> /led_sinks/?C411.1,R414.1,U404.2
+       3 +              -> /led_sinks/?C410.1,R410.2,R411.1,U404.3
+       4 V+             -> +5V_LED
+       5 +              -> /led_sinks/?C420.1,R420.2,R421.1,U404.5
+       6 -              -> /led_sinks/?C421.1,R424.1,U404.6
+       7 OUT            -> /led_sinks/?C421.2,R422.1,U404.7
+       8 OUT            -> /led_sinks/?C431.2,R432.1,U404.8
+       9 -              -> /led_sinks/?C431.1,R434.1,U404.9
+      10 +              -> /led_sinks/?C430.1,R430.2,R431.1,U404.10
+      11 V-             -> GND
+      12 +              -> GND
+      13 -              -> /led_sinks/?U404.13,U404.14
+      14 OUT            -> /led_sinks/?U404.13,U404.14
+U405  TPD4E1U06DBVR  [TI TPD4E1U06DBVR]
+       1 D1+            -> CATH_365
+       2 GND            -> GND
+       3 D2+            -> CATH_WHT
+       4 D2-            -> /led_power/LEV_SPARE
+       5 NC             -> NC (no connect)
+       6 D1-            -> CATH_395
+U406  SN74LVC1G08DCKR  [TI SN74LVC1G08DCKR]
+       1 A              -> BOOST_EN
+       2 B              -> /led_power/WIN_Q
+       3 GND            -> GND
+       4 Y              -> /led_power/?R409.1,U406.4
+       5 VCC            -> +3V3
+U701  TPS22917DBVR  [TI TPS22917DBVR]
+       1 VIN            -> VBAT
+       2 GND            -> GND
+       3 ON             -> DISP_EN
+       4 CT             -> /ui/?C703.1,U701.4
+       5 QOD            -> /ui/VDISP
+       6 VOUT           -> /ui/VDISP
+U702  TPD4E1U06DBVR  [TI TPD4E1U06DBVR]
+       1 D1+            -> /ui/TFT_SCK
+       2 GND            -> GND
+       3 D2+            -> /ui/TFT_CS
+       4 D2-            -> /ui/TFT_DC
+       5 NC             -> NC (no connect)
+       6 D1-            -> /ui/TFT_MOSI
+U902  AT24CS02-STUM-T  [Microchip AT24CS02-STUM-T]
+       1 SCL            -> I2C_SCL
+       2 GND            -> GND
+       3 SDA            -> I2C_SDA
+       4 VCC            -> +3V3_SNS
+       5 WP             -> GND
+U903  TPD4E1U06DBVR  [TI TPD4E1U06DBVR]
+       1 D1+            -> +3V3_SNS
+       2 GND            -> GND
+       3 D2+            -> I2C_SCL
+       4 D2-            -> NC (no connect)
+       5 NC             -> NC (no connect)
+       6 D1-            -> I2C_SDA
+Y202  32.768k CL=9pF  [Epson FC-135R 32.7680KA-AC3]
+       1 1              -> /mcu/XL1
+       2 2              -> /mcu/XL2

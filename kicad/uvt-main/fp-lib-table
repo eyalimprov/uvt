@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "UVT")(type "KiCad")(uri "${KIPRJMOD}/../lib/UVT.pretty")(options "")(descr "UV tester project footprints, 3D in ../lib/UVT.3dshapes"))
+)
