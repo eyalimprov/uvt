@@ -1,8 +1,8 @@
-# uvt-main - step 1: placement (for review)
+# uvt-main X01_1 - step 1: placement (for review)
 
-Board: kicad/uvt-main/uvt-main.kicad_pcb. No copper yet (all A.14 tracks, vias and pours removed).
+Board: kicad/uvt-main_X01_1/uvt-main_X01_1.kicad_pcb. No copper yet (all A.14 tracks, vias and pours removed).
 Placement source: tools/place_main.py (every part has an explicit position, with a comment).
-Images: step1-placement-top.png, step1-placement-bottom.png (bottom drawn as seen from the top).
+Images: uvt-main_X01_1_placement-top.png, uvt-main_X01_1_placement-bottom.png (bottom drawn as seen from the top).
 
 Rules now in the board: 4/4 mil, via 24/12 mil, 20 mil copper to edge.
 

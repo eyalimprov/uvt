@@ -3,7 +3,7 @@ Every part is listed explicitly. Run: python3 tools/place_main.py
 Groups follow the schematic pages; comments say why a part sits where it does."""
 import sys, pcbnew
 
-FN = "/home/claude/uvt/kicad/uvt-main/uvt-main.kicad_pcb"
+FN = "/home/claude/uvt/kicad/uvt-main_X01_1/uvt-main_X01_1.kicad_pcb"
 
 P = {}
 def put(ref, x, y, rot=0, side="T"):

@@ -7,7 +7,8 @@ the footprint / 3D library, and the mechanical handoffs from the enclosure threa
 
 | Folder | Contents |
 |---|---|
-| kicad/uvt-main, kicad/uvt-lever | KiCad projects (schematics + PCB). Written by KiCad 7. |
+| kicad/uvt-main_X01_n | uvt-main, one folder per revision (see docs/REVISIONS.md) |
+| kicad/uvt-lever | uvt-lever (A.14 + rev 2.3 holes; not yet re-laid out) |
 | kicad/lib | UVT.pretty footprints, UVT.3dshapes STEP bodies |
 | kicad/step, kicad/drc | Board STEP exports and DRC reports of the current state |
 | mech/rev2_2 | ID package rev 2.2: DXF outlines, mech layers, fixed parts CSV, STEP |

@@ -5,6 +5,15 @@
   )
 
   (paper "A4")
+  (title_block
+    (title "uvt-main")
+    (date "2026-12-22")
+    (rev "X01_1")
+    (company "Improv Engineering LLC")
+    (comment 1 "X01_1: layout step 1 - placement only, no copper")
+    (comment 2 "Schematic A.14")
+  )
+
   (layers
     (0 "F.Cu" signal)
     (1 "In1.Cu" signal)
